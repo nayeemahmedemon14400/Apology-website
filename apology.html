@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>I'm Sorry 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #2a1a2e;
+      --rose: #d4848f;
+      --mauve: #a87cc7;
+      --blush: #c47a8a;
+      --lavender: #9b82cc;
+      --text: #f0dde8;
+      --text-light: #c9aec0;
+      --card: rgba(60, 30, 55, 0.72);
+      --shadow: rgba(80, 20, 60, 0.45);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Lora', serif;
+      background: var(--bg);
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Soft gradient bg ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, #4a1a3a 0%, transparent 55%),
+        radial-gradient(ellipse 70% 70% at 85% 90%, #2a1050 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 60% 50%, #3a1530 0%, transparent 60%),
+        #1e0f28;
+      z-index: 0;
+    }
+
+    /* ── Floating petals ── */
+    .petal {
+      position: fixed;
+      width: 10px; height: 14px;
+      background: var(--blush);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      animation: fall linear infinite;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .petal:nth-child(even) {
+      background: var(--lavender);
+      border-radius: 0 50% 0 50%;
+    }
+    @keyframes fall {
+      0%   { opacity: 0; transform: translateY(-20px) rotate(0deg); }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.5; }
+      100% { opacity: 0; transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* ── Pages ── */
+    .page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(.4,0,.2,1);
+    }
+    .page.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.94) translateY(30px);
+    }
+    .page.exit {
+      opacity: 0;
+      transform: scale(1.06) translateY(-30px);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(180, 100, 150, 0.3);
+      border-radius: 32px;
+      padding: 54px 52px 48px;
+      max-width: 520px;
+      width: 90%;
+      text-align: center;
+      box-shadow:
+        0 8px 40px var(--shadow),
+        0 1px 0 rgba(180, 100, 150, 0.2) inset;
+      animation: cardIn 0.9s cubic-bezier(.4,0,.2,1) both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(40px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+
+    .emoji-big {
+      font-size: 3.6rem;
+      display: block;
+      margin-bottom: 18px;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+    h1 em { color: var(--rose); font-style: italic; }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--text-light);
+      margin-bottom: 14px;
+    }
+    p:last-of-type { margin-bottom: 34px; }
+
+    /* ── Button ── */
+    .btn {
+      display: inline-block;
+      padding: 14px 42px;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-style: italic;
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(180,100,140,0.28);
+      transition: transform 0.22s, box-shadow 0.22s;
+      letter-spacing: 0.02em;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(180,80,120,0.25), transparent);
+      border-radius: inherit;
+    }
+    .btn:hover  { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 32px rgba(180,100,140,0.36); }
+    .btn:active { transform: translateY(0)    scale(0.98); }
+
+    /* ────────────────────────────────
+       PAGE 2 — SURPRISE
+    ──────────────────────────────── */
+    #page2 .card {
+      max-width: 560px;
+      background: rgba(55, 22, 50, 0.78);
+    }
+
+    .hearts-burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .heart-particle {
+      position: absolute;
+      font-size: 1.4rem;
+      animation: burstHeart 1.6s cubic-bezier(.2,.8,.3,1) forwards;
+      opacity: 0;
+    }
+    @keyframes burstHeart {
+      0%   { opacity: 1; transform: translate(0,0) scale(0.4) rotate(0deg); }
+      60%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); }
+    }
+
+    /* surprise title */
+    .surprise-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      opacity: 0;
+      animation: fadeSlide 0.7s 0.3s ease forwards;
+    }
+    .surprise-title span { color: var(--mauve); font-style: italic; }
+
+    .surprise-line {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, var(--blush), var(--lavender));
+      border-radius: 2px;
+      margin: 0 auto 24px;
+      opacity: 0;
+      animation: fadeSlide 0.7s 0.5s ease forwards;
+    }
+
+    .surprise-msg {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      opacity: 0;
+      animation: fadeSlide 0.7s 0.7s ease forwards;
+    }
+    .surprise-msg strong { color: var(--rose); font-weight: 600; }
+
+    .promise-box {
+      margin: 28px auto 0;
+      background: linear-gradient(135deg, rgba(160,60,100,0.2), rgba(100,60,160,0.2));
+      border: 1px solid rgba(180,100,150,0.25);
+      border-radius: 20px;
+      padding: 20px 24px;
+      opacity: 0;
+      animation: fadeSlide 0.7s 1s ease forwards;
+    }
+    .promise-box p {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 0;
+      line-height: 1.7;
+    }
+    .promise-box p::before { content: '🌸 '; }
+
+    .emoji-row {
+      font-size: 1.7rem;
+      letter-spacing: 6px;
+      margin: 22px 0 0;
+      opacity: 0;
+      animation: fadeSlide 0.7s 1.2s ease forwards;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* sparkle ring */
+    .ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 200px; height: 200px;
+      margin: -100px 0 0 -100px;
+      border-radius: 50%;
+      border: 2px solid rgba(180,130,200,0.25);
+      animation: ringPulse 2.4s ease-out forwards;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .ring:nth-child(2) { animation-delay: 0.3s; border-color: rgba(210,150,170,0.2); }
+    .ring:nth-child(3) { animation-delay: 0.6s; border-color: rgba(180,130,200,0.15); }
+    @keyframes ringPulse {
+      0%   { transform: scale(0); opacity: 1; }
+      100% { transform: scale(4.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating petals -->
+  <div id="petals"></div>
+
+  <!-- ── PAGE 1 ── -->
+  <div class="page" id="page1">
+    <div class="card">
+      <span class="emoji-big">🌸</span>
+      <h1>I'm truly <em>sorry</em>,<br>my love.</h1>
+      <p>I know I hurt you, and I hate that I did. You deserve nothing but kindness and care — and I let you down.</p>
+      <p>I've been thinking about it, and I want to make things right between us. Will you give me a moment?</p>
+      <button class="btn" onclick="showSurprise()">Open my heart ♡</button>
+    </div>
+  </div>
+
+  <!-- ── PAGE 2 ── -->
+  <div class="page hidden" id="page2">
+    <div class="card">
+      <p class="surprise-title">You mean <span>everything</span> to me.</p>
+      <div class="surprise-line"></div>
+      <p class="surprise-msg">
+        I'm <strong>so deeply sorry</strong> for what happened. No excuse is good enough when someone as wonderful as you gets hurt. You're my calm, my joy, my favorite person in the world.
+      </p>
+      <div class="promise-box">
+        <p>I promise to listen more, love louder, and never take you for granted. You're worth every effort in this world.</p>
+      </div>
+      <div class="emoji-row">🌷💌🫶🕊️🌷</div>
+    </div>
+  </div>
+
+  <!-- burst container -->
+  <div class="hearts-burst" id="burstContainer"></div>
+
+  <script>
+    // ── Generate floating petals ──
+    const petalContainer = document.getElementById('petals');
+    for (let i = 0; i < 18; i++) {
+      const p = document.createElement('div');
+      p.classList.add('petal');
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.width  = (7 + Math.random() * 8) + 'px';
+      p.style.height = (10 + Math.random() * 10) + 'px';
+      p.style.animationDuration = (7 + Math.random() * 10) + 's';
+      p.style.animationDelay   = (Math.random() * 12) + 's';
+      p.style.opacity = 0;
+      petalContainer.appendChild(p);
+    }
+
+    // ── Heart burst ──
+    function burstHearts() {
+      const container = document.getElementById('burstContainer');
+      container.innerHTML = '';
+      const emojis = ['💗','💖','💝','🌸','💕','🫶','💞','🌷'];
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement('div');
+        el.classList.add('heart-particle');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (i / 36) * 360 * (Math.PI / 180);
+        const dist  = 120 + Math.random() * 220;
+        el.style.left = cx + 'px';
+        el.style.top  = cy + 'px';
+        el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        el.style.setProperty('--rot', (Math.random() * 360) + 'deg');
+        el.style.animationDelay = (Math.random() * 0.3) + 's';
+        el.style.fontSize = (1.0 + Math.random() * 1.4) + 'rem';
+        container.appendChild(el);
+      }
+      // ripple rings
+      for (let r = 0; r < 3; r++) {
+        const ring = document.createElement('div');
+        ring.classList.add('ring');
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 2800);
+      }
+    }
+
+    // ── Show surprise ──
+    function showSurprise() {
+      const p1 = document.getElementById('page1');
+      const p2 = document.getElementById('page2');
+      burstHearts();
+      p1.classList.add('exit');
+      setTimeout(() => {
+        p1.classList.add('hidden');
+        p1.classList.remove('exit');
+        p2.classList.remove('hidden');
+      }, 700);
+    }
+  </script>
+</body>
+</html>
